@@ -1,22 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { renderTileLayout } from "./renderTileLayout";
-import { LayoutBox } from "../common.type";
+import { LayoutTrack } from "../common.type";
 
-const initialBox = {
-  x: 0,
-  y: 0,
-  width: 0,
-  height: 0,
-};
-
-function newBox(item: { id?: string; identity?: string }): LayoutBox {
+function newTrack(item: { id?: string; identity?: string }): LayoutTrack {
   if (!item.id && !item.identity) {
     throw new Error("id or identity is required");
   }
 
   return {
     id: item.id ?? item.identity!,
-    ...initialBox,
   };
 }
 
@@ -40,31 +32,31 @@ describe("renderTileLayout", () => {
                 minHeight: 100,
                 minRatio: 16 / 9,
                 maxRatio: 16 / 9,
-                boxes: [newBox({ id: "1" })],
+                tracks: [newTrack({ id: "1" })],
               },
               {
-                // 2 pinned boxes (secondary)
+                // 2 pinned tracks (secondary)
                 type: "group",
                 gap: 10,
                 minHeight: 100,
                 minRatio: 6 / 5,
                 maxRatio: 16 / 9,
-                boxes: [newBox({ id: "2" }), newBox({ id: "3" })],
+                tracks: [newTrack({ id: "2" }), newTrack({ id: "3" })],
               },
             ],
           },
           {
-            // 4 boxes (tertiary)
+            // 4 tracks (tertiary)
             type: "group",
             gap: 10,
             minHeight: 100,
             minRatio: 6 / 5,
             maxRatio: 16 / 9,
-            boxes: [
-              newBox({ id: "4" }),
-              newBox({ id: "5" }),
-              newBox({ id: "6" }),
-              newBox({ id: "7" }),
+            tracks: [
+              newTrack({ id: "4" }),
+              newTrack({ id: "5" }),
+              newTrack({ id: "6" }),
+              newTrack({ id: "7" }),
             ],
           },
         ],

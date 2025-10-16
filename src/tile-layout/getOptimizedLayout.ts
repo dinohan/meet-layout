@@ -1,4 +1,4 @@
-import { ContainerSize } from "../common.type";
+import { ContainerSize, LayoutTrack } from "../common.type";
 import {
   GroupDimension,
   GroupNode,
@@ -8,8 +8,8 @@ import {
   LayoutNode,
 } from "./tile-layout.type";
 
-export function getOptimizedLayout(
-  node: LayoutNode,
+export function getOptimizedLayout<T extends LayoutTrack>(
+  node: LayoutNode<T>,
   containerSize: ContainerSize
 ): LayoutDimension {
   if (node.type === "flex") {
@@ -20,8 +20,8 @@ export function getOptimizedLayout(
 }
 
 /** 이 함수는 종과 횡 배치를 모두 시뮬레이션 한 후, 결과가 (박스 개수, 또는 전체 박스 면적의 합) 더 좋은 쪽을 선택한다. */
-function getFlexLayout(
-  node: FlexNode,
+function getFlexLayout<T extends LayoutTrack>(
+  node: FlexNode<T>,
   containerSize: ContainerSize
 ): FlexDimension {
   const { width: containerWidth, height: containerHeight } = containerSize;
@@ -147,19 +147,19 @@ function getFlexLayout(
  *  2. 화면에 표시되는 박스 면적의 합이 최대가 되는 레이아웃
  *  3. 빈 공간이 최소가 되는 레이아웃
  */
-export function getGroupLayout(
-  node: GroupNode,
+export function getGroupLayout<T extends LayoutTrack>(
+  node: GroupNode<T>,
   containerSize: ContainerSize
 ): GroupDimension {
   const { width: containerWidth, height: containerHeight } = containerSize;
-  const { boxes, minRatio, maxRatio, minHeight: $minHeight, gap } = node;
+  const { tracks, minRatio, maxRatio, minHeight: $minHeight, gap } = node;
   const minHeight = Math.min(
     $minHeight,
     containerHeight,
     containerWidth / maxRatio
   );
   const minWidth = getMinWidth({ minHeight, minRatio });
-  const count = boxes.length;
+  const count = tracks.length;
 
   /**
    * 빈 공간의 개수

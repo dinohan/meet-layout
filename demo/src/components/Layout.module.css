@@ -1,0 +1,27 @@
+.layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  padding: 16px;
+}
+
+.boxes {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.box {
+  position: absolute;
+  background-color: white;
+  border-radius: 16px;
+  border: 1px solid #e0e0e0;
+
+  font-weight: bold;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

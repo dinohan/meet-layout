@@ -1,4 +1,4 @@
-import { ContainerSize, LayoutBox } from "../common.type";
+import { ContainerSize, LayoutBox, LayoutTrack } from "../common.type";
 import { getOptimizedLayout } from "./getOptimizedLayout";
 import {
   GroupDimension,
@@ -8,10 +8,10 @@ import {
   GroupNode,
 } from "./tile-layout.type";
 
-export function renderTileLayout<T extends LayoutNode>(
-  node: T,
-  containerSize: T extends FlexNode ? ContainerSize : never
-): LayoutBox[] {
+export function renderTileLayout<T extends LayoutTrack>(
+  node: LayoutNode<T>,
+  containerSize: ContainerSize
+): LayoutBox<T>[] {
   const dimension = getOptimizedLayout(node, containerSize);
 
   if (node.type === "flex") {
@@ -21,7 +21,10 @@ export function renderTileLayout<T extends LayoutNode>(
   return renderGroupNode(node, dimension as GroupDimension);
 }
 
-function renderFlexNode(node: FlexNode, dimension: FlexDimension): LayoutBox[] {
+function renderFlexNode<T extends LayoutTrack>(
+  node: FlexNode<T>,
+  dimension: FlexDimension
+): LayoutBox<T>[] {
   const { children } = node;
   const { xOffset, yOffset } = dimension;
 
@@ -33,24 +36,30 @@ function renderFlexNode(node: FlexNode, dimension: FlexDimension): LayoutBox[] {
   const { secondGroupSize, secondGroupPosition } = dimension;
   const rightGroupBoxes = renderTileLayout(rightNode, secondGroupSize).map(
     (box) => ({
-      ...box,
+      id: box.id,
+      track: box.track,
       x: box.x + secondGroupPosition.xOffset,
       y: box.y + secondGroupPosition.yOffset,
+      width: box.width,
+      height: box.height,
     })
   );
 
   return [...leftGroupBoxes, ...rightGroupBoxes].map((box) => ({
-    ...box,
+    id: box.id,
     x: box.x + xOffset,
     y: box.y + yOffset,
+    width: box.width,
+    height: box.height,
+    track: box.track,
   }));
 }
 
-function renderGroupNode(
-  node: GroupNode,
+function renderGroupNode<T extends LayoutTrack>(
+  node: GroupNode<T>,
   dimension: GroupDimension
-): LayoutBox[] {
-  const { boxes, gap } = node;
+): LayoutBox<T>[] {
+  const { tracks, gap } = node;
   const {
     width,
     height,
@@ -63,7 +72,7 @@ function renderGroupNode(
     lastRowXOffset,
   } = dimension;
 
-  const result = boxes.slice(0, maxCount).map<LayoutBox>((box, index) => {
+  const result = tracks.slice(0, maxCount).map<LayoutBox<T>>((track, index) => {
     const columnIndex = index % column;
     const rowIndex = Math.floor(index / column);
 
@@ -76,11 +85,12 @@ function renderGroupNode(
     const y = rowIndex * (boxHeight + gap);
 
     return {
-      ...box,
+      id: track.id,
       x: isLastRow && row !== 1 ? lastRowXOffset + x : x,
       y: yOffset + y,
       width: boxWidth,
       height: boxHeight,
+      track,
     };
   });
 

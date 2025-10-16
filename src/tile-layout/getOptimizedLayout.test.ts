@@ -1,32 +1,24 @@
 import { describe, it, expect } from "vitest";
 
-import { LayoutBox } from "../common.type";
+import { LayoutTrack } from "../common.type";
 import { getGroupLayout } from "./getOptimizedLayout";
 
-const initialBox = {
-  x: 0,
-  y: 0,
-  width: 0,
-  height: 0,
-};
-
-function newBox(item: { id?: string; identity?: string }): LayoutBox {
+function newTrack(item: { id?: string; identity?: string }): LayoutTrack {
   if (!item.id && !item.identity) {
     throw new Error("id or identity is required");
   }
 
   return {
     id: item.id ?? item.identity!,
-    ...initialBox,
   };
 }
 
 describe("getGroupLayout", () => {
-  it("1 box", () => {
+  it("1 track", () => {
     const result = getGroupLayout(
       {
         type: "group",
-        boxes: [newBox({ id: "1" })],
+        tracks: [newTrack({ id: "1" })],
         minRatio: 6 / 5,
         maxRatio: 16 / 9,
         minHeight: 100,
@@ -54,11 +46,11 @@ describe("getGroupLayout", () => {
     });
   });
 
-  it("2 boxes", () => {
+  it("2 tracks", () => {
     const result1 = getGroupLayout(
       {
         type: "group",
-        boxes: [newBox({ id: "1" }), newBox({ id: "2" })],
+        tracks: [newTrack({ id: "1" }), newTrack({ id: "2" })],
         minRatio: 6 / 5,
         maxRatio: 16 / 9,
         minHeight: 100,
@@ -88,7 +80,7 @@ describe("getGroupLayout", () => {
     const result2 = getGroupLayout(
       {
         type: "group",
-        boxes: [newBox({ id: "1" }), newBox({ id: "2" })],
+        tracks: [newTrack({ id: "1" }), newTrack({ id: "2" })],
         minRatio: 5 / 6,
         maxRatio: 16 / 9,
         minHeight: 100,
@@ -116,11 +108,15 @@ describe("getGroupLayout", () => {
     });
   });
 
-  it("3 boxes", () => {
+  it("3 tracks", () => {
     const result1 = getGroupLayout(
       {
         type: "group",
-        boxes: [newBox({ id: "1" }), newBox({ id: "2" }), newBox({ id: "3" })],
+        tracks: [
+          newTrack({ id: "1" }),
+          newTrack({ id: "2" }),
+          newTrack({ id: "3" }),
+        ],
         minRatio: 6 / 5,
         maxRatio: 16 / 9,
         minHeight: 100,
@@ -150,7 +146,11 @@ describe("getGroupLayout", () => {
     const result2 = getGroupLayout(
       {
         type: "group",
-        boxes: [newBox({ id: "1" }), newBox({ id: "2" }), newBox({ id: "3" })],
+        tracks: [
+          newTrack({ id: "1" }),
+          newTrack({ id: "2" }),
+          newTrack({ id: "3" }),
+        ],
         minRatio: 5 / 6,
         maxRatio: 16 / 9,
         minHeight: 100,
@@ -178,15 +178,15 @@ describe("getGroupLayout", () => {
     });
   });
 
-  it("4 boxes", () => {
+  it("4 tracks", () => {
     const result1 = getGroupLayout(
       {
         type: "group",
-        boxes: [
-          newBox({ id: "1" }),
-          newBox({ id: "2" }),
-          newBox({ id: "3" }),
-          newBox({ id: "4" }),
+        tracks: [
+          newTrack({ id: "1" }),
+          newTrack({ id: "2" }),
+          newTrack({ id: "3" }),
+          newTrack({ id: "4" }),
         ],
         minRatio: 6 / 5,
         maxRatio: 16 / 9,
@@ -217,11 +217,11 @@ describe("getGroupLayout", () => {
     const result2 = getGroupLayout(
       {
         type: "group",
-        boxes: [
-          newBox({ id: "1" }),
-          newBox({ id: "2" }),
-          newBox({ id: "3" }),
-          newBox({ id: "4" }),
+        tracks: [
+          newTrack({ id: "1" }),
+          newTrack({ id: "2" }),
+          newTrack({ id: "3" }),
+          newTrack({ id: "4" }),
         ],
         minRatio: 5 / 6,
         maxRatio: 16 / 9,
@@ -254,7 +254,7 @@ describe("getGroupLayout", () => {
     const result = getGroupLayout(
       {
         type: "group",
-        boxes: [newBox({ id: "1" }), newBox({ id: "2" })],
+        tracks: [newTrack({ id: "1" }), newTrack({ id: "2" })],
         minRatio: 1 / 1,
         maxRatio: 2 / 1,
         minHeight: 100,
@@ -286,7 +286,7 @@ describe("getGroupLayout", () => {
     const result = getGroupLayout(
       {
         type: "group",
-        boxes: [newBox({ id: "1" }), newBox({ id: "2" })],
+        tracks: [newTrack({ id: "1" }), newTrack({ id: "2" })],
         minRatio: 1 / 1,
         maxRatio: 2 / 1,
         minHeight: 100,

@@ -1,0 +1,17 @@
+.root {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #222222;
+}
+
+* {
+  box-sizing: border-box;
+
+  font-family: "Apple SD 산돌고딕 Neo", "Apple SD Sandol Gothic Neo",
+    AppleGothic, AppleSDGothicNeo;
+}

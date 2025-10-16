@@ -1,7 +1,7 @@
-import { LayoutBox } from "../common.type";
+import { LayoutTrack } from "../common.type";
 
 /** 실제 박스를 소유하고 있는 노드 */
-export interface GroupNode {
+export interface GroupNode<T extends LayoutTrack> {
   type: "group";
   /** 자식 박스들의 최소 비율 */
   minRatio: number;
@@ -12,11 +12,11 @@ export interface GroupNode {
   /** 자식 박스들 사이의 여백 */
   gap: number;
   /** 자식 박스들 */
-  boxes: LayoutBox[];
+  tracks: T[];
 }
 
 /** 자식 노드를 가지는 노드 */
-export interface FlexNode {
+export interface FlexNode<T extends LayoutTrack> {
   type: "flex";
   /** 자식 그룹 사이의 여백 */
   gap: number;
@@ -26,10 +26,10 @@ export interface FlexNode {
    */
   ratio: number;
   /** 자식 노드 */
-  children: [LayoutNode, LayoutNode];
+  children: [LayoutNode<T>, LayoutNode<T>];
 }
 
-export type LayoutNode = FlexNode | GroupNode;
+export type LayoutNode<T extends LayoutTrack> = FlexNode<T> | GroupNode<T>;
 
 interface Dimension {
   /** 환경 내에서 표시할 수 있는 최대 박스 개수 */
