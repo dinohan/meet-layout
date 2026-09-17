@@ -1,4 +1,4 @@
-import { ContainerSize, LayoutTrack } from "../common.type";
+import { ContainerSize, LayoutTrack } from "../common.type.js";
 import {
   GroupDimension,
   GroupNode,
@@ -6,7 +6,7 @@ import {
   FlexNode,
   LayoutDimension,
   LayoutNode,
-} from "./tile-layout.type";
+} from "./tile-layout.type.js";
 
 export function getOptimizedLayout<T extends LayoutTrack>(
   node: LayoutNode<T>,

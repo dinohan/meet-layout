@@ -1,4 +1,4 @@
-import { LayoutTrack } from "../common.type";
+import { LayoutTrack } from "../common.type.js";
 
 /** 실제 박스를 소유하고 있는 노드 */
 export interface GroupNode<T extends LayoutTrack> {

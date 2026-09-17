@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { renderTileLayout } from "./renderTileLayout";
-import { LayoutTrack } from "../common.type";
+import { renderTileLayout } from "./renderTileLayout.js";
+import { LayoutTrack } from "../common.type.js";
 
 function newTrack(item: { id?: string; identity?: string }): LayoutTrack {
   if (!item.id && !item.identity) {
@@ -68,6 +68,7 @@ describe("renderTileLayout", () => {
       {
         height: 804,
         id: "1",
+        track: { id: "1" },
         width: 1431,
         x: 0,
         y: 0,
@@ -75,6 +76,7 @@ describe("renderTileLayout", () => {
       {
         height: 390,
         id: "2",
+        track: { id: "2" },
         width: 469,
         x: 1451,
         y: 6,
@@ -82,6 +84,7 @@ describe("renderTileLayout", () => {
       {
         height: 390,
         id: "3",
+        track: { id: "3" },
         width: 469,
         x: 1451,
         y: 406,
@@ -89,6 +92,7 @@ describe("renderTileLayout", () => {
       {
         height: 255,
         id: "4",
+        track: { id: "4" },
         width: 453,
         x: 38,
         y: 825,
@@ -96,6 +100,7 @@ describe("renderTileLayout", () => {
       {
         height: 255,
         id: "5",
+        track: { id: "5" },
         width: 453,
         x: 501,
         y: 825,
@@ -103,6 +108,7 @@ describe("renderTileLayout", () => {
       {
         height: 255,
         id: "6",
+        track: { id: "6" },
         width: 453,
         x: 964,
         y: 825,
@@ -110,6 +116,7 @@ describe("renderTileLayout", () => {
       {
         height: 255,
         id: "7",
+        track: { id: "7" },
         width: 453,
         x: 1427,
         y: 825,

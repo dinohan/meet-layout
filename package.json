@@ -1,26 +1,26 @@
 {
   "name": "meet-layout",
-  "version": "0.0.1-alpha.1",
-  "description": "A layout calculation library",
+  "version": "0.0.1-alpha.2",
+  "description": "Static meeting layout with equal-role sizing and horizontal/vertical candidate search",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
   "files": [
-    "dist"
+    "dist", "README.md"
   ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "clean": "rm -rf dist"
+    "typecheck": "tsc --noEmit --declaration false --declarationMap false",
+    "prepack": "pnpm build"
   },
   "keywords": [
     "layout",
@@ -32,9 +32,11 @@
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.16.1",
+  "sideEffects": false,
+  "repository": { "type": "git", "url": "git+https://github.com/dinohan/meet-layout.git" },
+  "engines": { "node": ">=22" },
   "devDependencies": {
     "@types/node": "^22.5.4",
-    "@vitest/coverage-v8": "^2.0.5",
     "typescript": "^5.5.4",
     "vitest": "^2.0.5"
   }

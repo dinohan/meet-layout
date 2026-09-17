@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
-import { LayoutTrack } from "../common.type";
-import { getGroupLayout } from "./getOptimizedLayout";
+import { LayoutTrack } from "../common.type.js";
+import { getGroupLayout } from "./getOptimizedLayout.js";
 
 function newTrack(item: { id?: string; identity?: string }): LayoutTrack {
   if (!item.id && !item.identity) {
